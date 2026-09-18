@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_311_enriched
+    description: "Enriched NYC 311 request model with analytics flags, duration metrics, and dimensional keys."
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique
+      - name: created_date_key
+        data_tests:
+          - not_null
+      - name: agency_key
+        data_tests:
+          - not_null
+      - name: complaint_key
+        data_tests:
+          - not_null
+      - name: location_key
+        data_tests:
+          - not_null

@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'NYC311_ANALYTICS') }}"
+    schema: RAW
+    tables:
+      - name: service_requests
+        identifier: SERVICE_REQUESTS
+        description: "Raw NYC 311 service requests loaded by the Python ingestion pipeline."
+        columns:
+          - name: UNIQUE_KEY
+            data_tests:
+              - not_null
+              - unique
+          - name: CREATED_DATE
+            data_tests:
+              - not_null

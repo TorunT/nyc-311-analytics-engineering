@@ -1,0 +1,6 @@
+pandas>=2.2
+requests>=2.32
+python-dotenv>=1.0
+snowflake-connector-python[pandas]>=4.7,<5
+dbt-core>=1.10,<2
+dbt-snowflake>=1.10,<2

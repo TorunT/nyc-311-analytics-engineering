@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Calendar dimension covering created and closed dates present in the dataset."
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - unique
+      - name: date_day
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_agency
+    description: "Agency dimension keyed by normalized agency code."
+    columns:
+      - name: agency_key
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_complaint
+    description: "Complaint type dimension."
+    columns:
+      - name: complaint_key
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_location
+    description: "Location dimension at borough, ZIP code, and city grain."
+    columns:
+      - name: location_key
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fct_service_requests
+    description: "Fact table with one row per NYC 311 service request."
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique
+      - name: created_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: closed_date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: agency_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_agency')
+                field: agency_key
+      - name: complaint_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_complaint')
+                field: complaint_key
+      - name: location_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_key
+      - name: resolution_hours
+      - name: is_closed
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false

@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.vscode/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt old/
+dbt/profiles.yml
+dbt/.user.yml

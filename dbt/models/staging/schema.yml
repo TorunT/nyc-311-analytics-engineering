@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_311_requests
+    description: "Cleaned one-row-per-service-request staging model built from RAW.SERVICE_REQUESTS."
+    columns:
+      - name: unique_key
+        description: "NYC 311 service request identifier."
+        data_tests:
+          - not_null
+          - unique
+      - name: created_date
+        data_tests:
+          - not_null
+      - name: agency
+      - name: complaint_type
+      - name: borough
+      - name: ingested_at
