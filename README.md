@@ -114,9 +114,9 @@ The Power BI report contains three pages.
 
 ## Data Quality
 
-dbt tests validate the transformed data. The test suite was run successfully during project development.
+Data quality checks are implemented using dbt tests, including a custom test for non-negative resolution hours.
 
-The exact test counts and final execution summary can be added after confirming the terminal output.
+The dbt test suite completed successfully during project development.
 
 ## Security
 
