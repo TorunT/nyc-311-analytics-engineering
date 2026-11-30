@@ -137,3 +137,13 @@ The dbt test suite completed successfully during project development.
 ### Geographic & Complaint Analysis
 
 ![Geographic and Complaint Analysis dashboard](screenshots/geographic-complaint-analysis.png)
+
+## Portfolio navigation
+
+- [Snowflake setup](snowflake/setup.sql)
+- [Business SQL queries](analysis/business_queries.sql)
+- [Data dictionary](docs/data_dictionary.md)
+- [Dashboard documentation](dashboard/dashboard_documentation.md)
+- [Troubleshooting](docs/troubleshooting.md)
+
+The fact model has one row per service request. The mart schema defines uniqueness, non-null, referential integrity and accepted-value tests. This is a portfolio implementation; production scheduling, monitoring and deployment are not claimed. A fresh run requires the user's own Snowflake environment and credentials.
