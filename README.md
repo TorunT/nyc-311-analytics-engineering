@@ -5,6 +5,13 @@ An end-to-end analytics engineering portfolio project using NYC 311 Open Data, P
 
 The project ingests NYC 311 service request data, transforms it into analytics-ready models, validates the data with dbt tests, and presents the results in an interactive Power BI report.
 
+## Portfolio highlights
+
+- API ingestion and cloud warehouse loading with Python and Snowflake.
+- SQL transformations and dimensional modeling across staging, intermediate and mart layers.
+- Data quality validation with dbt and reporting through Power BI.
+- Demonstrates an analytics engineering workflow; this is a portfolio project, not a production deployment.
+
 ## Architecture
 
 NYC Open Data SODA3 API → Python ingestion → Snowflake RAW → dbt STAGING → INTERMEDIATE → MARTS → Power BI
